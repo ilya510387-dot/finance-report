@@ -1,0 +1,520 @@
+
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Веб-дизайнер | Портфолио</title>
+  <!-- Подключаем шрифт Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome для иконок -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- Общие сбросы и базовые стили ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0b0d15;
+      color: #eaeef2;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ----- Заголовок с градиентом и прозрачностью ----- */
+    .hero {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .hero__title {
+      font-size: clamp(2.8rem, 10vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 40px rgba(245, 87, 108, 0.2);
+      margin-bottom: 0.5rem;
+      /* Дополнительный эффект прозрачности через opacity (можно менять) */
+      opacity: 0.95;
+      transition: opacity 0.3s ease;
+    }
+
+    .hero__title:hover {
+      opacity: 1;
+    }
+
+    .hero__subtitle {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: #b0c4de;
+      letter-spacing: 0.05em;
+      margin-top: 0.2rem;
+      border-bottom: 2px solid rgba(245, 87, 108, 0.3);
+      display: inline-block;
+      padding-bottom: 0.4rem;
+    }
+
+    .hero__description {
+      max-width: 600px;
+      margin: 1.5rem auto 0;
+      font-size: 1.1rem;
+      color: #9aaec9;
+      font-weight: 300;
+    }
+
+    /* ----- Секции ----- */
+    section {
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title i {
+      color: #f5576c;
+      font-size: 1.8rem;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, #f5576c, transparent);
+      margin-left: 1rem;
+    }
+
+    /* ----- Карточки навыков (с анимацией) ----- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .skill-card {
+      background: #141824;
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1), box-shadow 0.35s ease, background 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: default;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(245, 87, 108, 0.25);
+      background: #1c2230;
+      border-color: rgba(245, 87, 108, 0.2);
+    }
+
+    .skill-card__icon {
+      font-size: 2.8rem;
+      margin-bottom: 0.8rem;
+      color: #f5576c;
+      transition: color 0.3s ease;
+    }
+
+    .skill-card:hover .skill-card__icon {
+      color: #4facfe;
+    }
+
+    .skill-card__title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .skill-card__desc {
+      font-size: 0.9rem;
+      color: #9aaec9;
+      font-weight: 300;
+    }
+
+    /* ----- Кейсы (выделенные блоки) ----- */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .case-item {
+      background: #141824;
+      border-radius: 20px;
+      padding: 1.8rem 1.5rem 2rem;
+      border-left: 6px solid #f5576c;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at top right, rgba(245, 87, 108, 0.08), transparent 70%);
+      border-radius: 0 0 0 50%;
+      pointer-events: none;
+    }
+
+    .case-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      border-left-color: #4facfe;
+    }
+
+    .case-item__title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .case-item__title i {
+      color: #f5576c;
+      font-size: 1.6rem;
+      transition: color 0.3s;
+    }
+
+    .case-item:hover .case-item__title i {
+      color: #4facfe;
+    }
+
+    .case-item__desc {
+      color: #b0c4de;
+      font-weight: 300;
+      font-size: 0.95rem;
+    }
+
+    .case-item__tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      background: rgba(245, 87, 108, 0.15);
+      color: #f5576c;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .case-item:hover .case-item__tag {
+      background: rgba(79, 172, 254, 0.15);
+      color: #4facfe;
+    }
+
+    /* ----- Инструменты (теги) ----- */
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.2rem;
+      justify-content: center;
+    }
+
+    .tool-tag {
+      background: #1c2230;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #b0c4de;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tool-tag i {
+      color: #f5576c;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    .tool-tag:hover {
+      background: #2a3345;
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(245, 87, 108, 0.2);
+      border-color: rgba(245, 87, 108, 0.3);
+      color: #ffffff;
+    }
+
+    .tool-tag:hover i {
+      color: #4facfe;
+    }
+
+    /* Акцентный элемент – кнопка или дополнительный блок */
+    .accent-block {
+      background: linear-gradient(135deg, #1c2230, #141824);
+      border-radius: 30px;
+      padding: 2.5rem 2rem;
+      margin-top: 3rem;
+      text-align: center;
+      border: 1px solid rgba(245, 87, 108, 0.15);
+      box-shadow: 0 0 40px rgba(245, 87, 108, 0.05);
+    }
+
+    .accent-block p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #b0c4de;
+    }
+
+    .accent-block .highlight {
+      color: #f5576c;
+      font-weight: 700;
+    }
+
+    .accent-block .btn {
+      display: inline-block;
+      margin-top: 1.2rem;
+      padding: 0.8rem 2.5rem;
+      background: linear-gradient(135deg, #f5576c, #f093fb);
+      border: none;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 6px 20px rgba(245, 87, 108, 0.3);
+      text-decoration: none;
+    }
+
+    .accent-block .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 32px rgba(245, 87, 108, 0.5);
+    }
+
+    /* ----- Адаптивность (мобильные) ----- */
+    @media (max-width: 768px) {
+      body {
+        padding: 1.5rem 1rem;
+      }
+
+      .hero__title {
+        font-size: 2.8rem;
+      }
+
+      .hero__subtitle {
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.2rem;
+      }
+
+      .skill-card {
+        padding: 1.5rem 1rem;
+      }
+
+      .cases-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .tools-grid {
+        gap: 0.7rem 0.9rem;
+      }
+
+      .tool-tag {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.85rem;
+      }
+
+      .accent-block {
+        padding: 2rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero__title {
+        font-size: 2.2rem;
+      }
+
+      .skill-card__title {
+        font-size: 1.1rem;
+      }
+
+      .case-item__title {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Дополнительная анимация для появления элементов (необязательно) */
+    .fade-in {
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .delay-1 {
+      animation-delay: 0.1s;
+    }
+    .delay-2 {
+      animation-delay: 0.2s;
+    }
+    .delay-3 {
+      animation-delay: 0.3s;
+    }
+    .delay-4 {
+      animation-delay: 0.4s;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Заголовок с градиентом и прозрачностью -->
+    <header class="hero fade-in">
+      <h1 class="hero__title">Алексей Смирнов</h1>
+      <p class="hero__subtitle">Веб-дизайнер &amp; UI/UX специалист</p>
+      <p class="hero__description">
+        Создаю удобные и визуально впечатляющие интерфейсы. 
+        Фокус на пользовательском опыте и современных трендах.
+      </p>
+    </header>
+
+    <!-- Навыки (карточки с анимацией) -->
+    <section class="fade-in delay-1">
+      <h2 class="section-title"><i class="fas fa-star"></i> Ключевые навыки</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card__icon"><i class="fas fa-pencil-ruler"></i></div>
+          <h3 class="skill-card__title">UI/UX дизайн</h3>
+          <p class="skill-card__desc">Прототипирование, пользовательские сценарии, тестирование</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card__icon"><i class="fas fa-laptop-code"></i></div>
+          <h3 class="skill-card__title">Веб-разработка</h3>
+          <p class="skill-card__desc">HTML, CSS, JavaScript, адаптивная вёрстка</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card__icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3 class="skill-card__title">Мобильный дизайн</h3>
+          <p class="skill-card__desc">iOS / Android, адаптивные интерфейсы</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card__icon"><i class="fas fa-chart-line"></i></div>
+          <h3 class="skill-card__title">Аналитика</h3>
+          <p class="skill-card__desc">A/B тесты, тепловые карты, метрики</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Кейсы (выделенные блоки) -->
+    <section class="fade-in delay-2">
+      <h2 class="section-title"><i class="fas fa-briefcase"></i> Избранные кейсы</h2>
+      <div class="cases-grid">
+        <div class="case-item">
+          <div class="case-item__title">
+            <i class="fas fa-shopping-cart"></i> Интернет-магазин
+          </div>
+          <p class="case-item__desc">
+            Разработка дизайна и прототипа для крупного ритейлера. Увеличение конверсии на 23% после внедрения.
+          </p>
+          <span class="case-item__tag">UX-исследование</span>
+        </div>
+        <div class="case-item">
+          <div class="case-item__title">
+            <i class="fas fa-mobile"></i> Мобильное приложение
+          </div>
+          <p class="case-item__desc">
+            Дизайн фитнес-трекера с акцентом на визуализацию данных и мотивацию пользователей.
+          </p>
+          <span class="case-item__tag">UI / Прототип</span>
+        </div>
+        <div class="case-item">
+          <div class="case-item__title">
+            <i class="fas fa-globe"></i> Корпоративный портал
+          </div>
+          <p class="case-item__desc">
+            Редизайн внутреннего портала для 5000+ сотрудников, упрощение навигации и поиска.
+          </p>
+          <span class="case-item__tag">Веб-дизайн</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Инструменты (теги) -->
+    <section class="fade-in delay-3">
+      <h2 class="section-title"><i class="fas fa-tools"></i> Инструменты</h2>
+      <div class="tools-grid">
+        <span class="tool-tag"><i class="fab fa-figma"></i> Figma</span>
+        <span class="tool-tag"><i class="fab fa-adobe"></i> Adobe XD</span>
+        <span class="tool-tag"><i class="fas fa-paint-brush"></i> Sketch</span>
+        <span class="tool-tag"><i class="fab fa-photoshop"></i> Photoshop</span>
+        <span class="tool-tag"><i class="fab fa-illustrator"></i> Illustrator</span>
+        <span class="tool-tag"><i class="fas fa-video"></i> After Effects</span>
+        <span class="tool-tag"><i class="fas fa-code"></i> VS Code</span>
+        <span class="tool-tag"><i class="fas fa-users"></i> Miro</span>
+      </div>
+    </section>
+
+    <!-- Акцентный блок (призыв к действию) -->
+    <div class="accent-block fade-in delay-4">
+      <p>
+        <span class="highlight">Готов к сотрудничеству</span> — давайте создадим что-то великое вместе!
+      </p>
+      <a href="#" class="btn"><i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Связаться</a>
+    </div>
+
+  </div>
+
+  <!-- Небольшой скрипт для дополнительных эффектов (опционально) -->
+  <script>
+    // Можно добавить динамическое изменение прозрачности заголовка при скролле, но для простоты оставим так.
+    // Просто чтобы был скрипт, добавим консольное приветствие.
+    console.log('Дизайн создан с ❤️ для веб-портфолио');
+  </script>
+</body>
+</html>
